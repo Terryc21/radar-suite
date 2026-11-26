@@ -437,7 +437,11 @@ Calculate test-to-source ratio: test files / (total swift files - test files).
 ```
 Grep pattern="(api[_-]?key|secret[_-]?key|password|token)\s*[:=]\s*[\"'][^\"']+[\"']" glob="**/*.swift" -i
 Grep pattern="UserDefaults.*\.(password|token|secret|apiKey)" glob="**/*.swift" -i
-Grep pattern="http://(?!localhost|127\.0\.0\.1)" glob="**/*.swift"
+# NO look-around in any Grep pattern: the default engine matches NOTHING and exits 0,
+# so the domain would grade A on evidence never collected. Over-match, then READ
+# each hit and classify it: drop localhost / 127.0.0.1, XML namespace URIs, and
+# comments; count only the real cleartext endpoints that remain.
+Grep pattern="http://" glob="**/*.swift"
 ```
 
 **Dependency Health** `grep-sufficient`:
