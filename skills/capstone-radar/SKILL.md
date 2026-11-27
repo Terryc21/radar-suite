@@ -1,6 +1,6 @@
 ---
 name: capstone-radar
-description: 'Unified A-F grading and ship/no-ship decisions for the 6-skill radar family (5 companions + capstone). Aggregates handoffs from data-model, ui-path, roundtrip, time-bomb, and ui-enhancer; owns 5 grep-reliable domains; tracks velocity; celebrates improvements. Triggers: "capstone radar", "can I ship", "grade codebase", "/capstone-radar".'
+description: 'RETIRED, not maintained (its A-F grades can read A on evidence never collected; no replacement grader, use bug-prospector to find bugs). Unified A-F grading and ship/no-ship decisions for the 6-skill radar family (5 companions + capstone). Aggregates handoffs from data-model, ui-path, roundtrip, time-bomb, and ui-enhancer; owns 5 grep-reliable domains; tracks velocity; celebrates improvements. Triggers: "capstone radar", "can I ship", "grade codebase", "/capstone-radar".'
 version: 3.2.0  # axis-split grading + staleness decay + dependency graph + tier awareness + hygiene backlog + time-bomb consumption + impact-based organization
 author: Terry Nyberg
 license: Apache-2.0
@@ -8,6 +8,14 @@ inherits: radar-suite-core.md
 ---
 
 # Capstone Radar
+
+> **Retired in November 2026 and no longer maintained.** Do not use this skill's A-F grades as a
+> ship signal. A scan that collects no evidence (for example, a Grep pattern the engine cannot
+> run) reads as "0 findings" and grades A. On the codebase this skill was built for, it graded A
+> and recommended SHIP while sharing bugs were shipping past it. There is no maintained
+> replacement grader: look for bugs with [bug-prospector](https://github.com/Terryc21/bug-prospector),
+> and make ship decisions from your own release checklist and real-device testing. Installed
+> copies keep working; nothing was removed.
 
 Capstone Radar is the **aggregator + gap filler** for the 6-skill radar family (5 companions + capstone). It consumes findings from 5 companion skills, runs its own scans for 5 domains the companions don't cover, grades everything on one unified scale, and makes the ship/no-ship decision.
 

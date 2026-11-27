@@ -2,6 +2,16 @@
 
 ![Last commit](https://img.shields.io/github/last-commit/Terryc21/radar-suite) ![Stars](https://img.shields.io/github/stars/Terryc21/radar-suite?style=flat) ![Issues](https://img.shields.io/github/issues/Terryc21/radar-suite) ![Release](https://img.shields.io/github/v/release/Terryc21/radar-suite) ![License](https://img.shields.io/github/license/Terryc21/radar-suite) ![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-Plugin-blueviolet)
 
+> **Status, November 2026: narrowed to two maintained skills.** `time-bomb-radar` and
+> `ui-enhancer-radar` are maintained. The other five (`capstone-radar`, `data-model-radar`,
+> `roundtrip-radar`, `ui-path-radar` and the `radar-suite` router) are retired: they still install
+> and run, but get no fixes. Two of their checks moved to
+> [bug-prospector](https://github.com/Terryc21/bug-prospector) (field coverage across backup,
+> export and import, and the CloudKit sharing contract guide). `capstone-radar`'s A-F grades are
+> retired with no replacement: a scan that collected no evidence could still grade A, and on the
+> codebase it was built for it recommended SHIP while bugs were shipping past it. The rest of
+> this README describes the full suite as it was.
+
 **Your linter says every file is fine. Then a user swipes down on a half-filled form and loses
 everything they typed.**
 
@@ -20,10 +30,10 @@ real App Store submission cycles. Free, open source, Apache 2.0.
 - **What:** 8 skills — 6 auditors, a router that picks the right one, and a shared foundation — that read files together to find Swift bugs living in the handoff between them: data that goes missing, screens you can reach but not leave, round trips that don't survive the return journey.
 - **Why:** A linter reads one file and finds what is wrong inside it. Radar Suite reads files together and finds what is wrong between them. **Both belong in a thorough audit; neither replaces the other.**
 - **Install:** Two `/plugin` commands in Claude Code; then `/radar-suite` is available in any project.
-- **Try first:** `/radar-suite ui-enhancer --scope <small directory>` — ~5 min, one report to look at.
+- **Try first:** `/radar-suite:ui-enhancer-radar` on one view; one report to look at. (The `/radar-suite` router is retired.)
 - **Worked examples:** [anonymized before/after findings](skills/radar-suite-axis-classification/coaching-examples-generic.md) — what a finding looks like, with the full schema (axis, audience, before/after, suggested fix, tradeoffs, verification log).
 - **Honest limits:** [What it can't catch](#honest-limits) section enumerates structural blind spots.
-- **Maturity:** v2.1.1 shipped; used through real App Store submission cycles on a 600-file Swift codebase; CHANGELOG tracks every release.
+- **Maturity:** v2.2.0 (narrowed to two maintained skills); used through real App Store submission cycles on a 600-file Swift codebase; CHANGELOG tracks every release.
 
 ## Alongside your linter, not instead of it
 
@@ -39,17 +49,17 @@ Keep your linter. This layers on top.
 
 ## What's in the bundle
 
-Eight skills total: six domain auditors, a router that orchestrates them, and a foundation skill that runs implicitly before any finding is emitted.
+Eight skills total: six domain auditors, a router that orchestrates them, and a foundation skill that runs implicitly before any finding is emitted. Five are retired as of November 2026 (marked below); the foundation stays, because the two maintained skills use it.
 
 | Skill | Domain |
 |---|---|
-| `data-model-radar` | SwiftData / Core Data definitions across nine domains: field completeness, computed property correctness, serialization coverage with intentional-exclusion framework, relationship integrity (including cross-context mutation and stale-object detection), semantic clarity, field usage mapping, migration safety, cross-model consistency, near-duplicate model detection. Risk-ranks the model inventory so you know which to audit first. |
+| `data-model-radar` | **Retired.** SwiftData / Core Data definitions across nine domains: field completeness, computed property correctness, serialization coverage with intentional-exclusion framework, relationship integrity (including cross-context mutation and stale-object detection), semantic clarity, field usage mapping, migration safety, cross-model consistency, near-duplicate model detection. Risk-ranks the model inventory so you know which to audit first. |
 | `time-bomb-radar` | Code that compiles and ships fine but breaks later on aged data. Cascade deletes with live child references, cache expiry that fires wrong, trial paths, background tasks, date-transition edge cases, scheduled side effects. The class of bug that doesn't fail in tests because tests run on fresh data. |
-| `ui-path-radar` | Navigation correctness. Enumerates every routing case, traces reachability, flags orphan features (in code but not in any menu), dead ends, broken back links. 34 issue categories (19 automated checks). |
-| `roundtrip-radar` | Data integrity through complete user journeys. Backup→restore, export→import, create→edit→save. Catches collection narrowing (arrays silently lose elements), bridge parity gaps (multiple consumers of the same model read different field subsets), and silent loss anywhere in the loop. Each finding cites the full UI→manager→model→persistence→UI path. |
+| `ui-path-radar` | **Retired** (use workflow-audit). Navigation correctness. Enumerates every routing case, traces reachability, flags orphan features (in code but not in any menu), dead ends, broken back links. 34 issue categories (19 automated checks). |
+| `roundtrip-radar` | **Retired.** Data integrity through complete user journeys. Backup→restore, export→import, create→edit→save. Catches collection narrowing (arrays silently lose elements), bridge parity gaps (multiple consumers of the same model read different field subsets), and silent loss anywhere in the loop. Each finding cites the full UI→manager→model→persistence→UI path. |
 | `ui-enhancer-radar` | Visual quality. 14 domains including iPad sheet sizing (audits caller-side `.sheet(...)` for missing `.presentationSizing(.page)` / `.presentationDetents([.large])` / project convenience modifiers), Button hit region (three-factor detector for `.buttonStyle(.plain)` + trailing chevron + Form/List context — the combination that collapses tap targets on iPad), Silent Picker (menu-style `Picker` with no `.pickerStyle` in a custom non-Form container whose menu never presents on tap), color contrast, spacing, typography. |
-| `capstone-radar` | Aggregates findings from the others into a two-section report: "Fix Before Shipping" (release-blocking; A-F grade) and "Hygiene Backlog" (everything else; doesn't affect grade). Tracks velocity over time and celebrates fixes between runs. |
-| `radar-suite` | Router. Invokes individual skills, runs targeted pipelines (`--changed` selects skills from your git diff), or runs the full sweep (`--full`). |
+| `capstone-radar` | **Retired; do not use its grades as a ship signal.** Aggregates findings from the others into a two-section report: "Fix Before Shipping" (release-blocking; A-F grade) and "Hygiene Backlog" (everything else; doesn't affect grade). Tracks velocity over time and celebrates fixes between runs. |
+| `radar-suite` | **Retired.** Router. Invokes individual skills, runs targeted pipelines (`--changed` selects skills from your git diff), or runs the full sweep (`--full`). |
 | `axis-classification` (foundation) | Runs implicitly before findings are emitted. Enforces the verification checklist (reachability trace, whole-file scan, branch enumeration, pattern citation lookup), the schema gate (rejects findings without file:line citations), and the 3-axis classification framework. You don't invoke it directly. |
 
 ## Install
@@ -69,10 +79,10 @@ Two commands in Claude Code, run one at a time:
 After installing, try:
 
 ```
-/radar-suite ui-enhancer --scope <small directory>
+/radar-suite:ui-enhancer-radar
 ```
 
-This runs one skill on a narrow scope. Should finish in ~5 minutes and give you a real report to look at — small enough commitment to evaluate whether Radar Suite is worth a bigger run.
+This runs one skill; when it asks what to audit, name a single view to keep the first run short. It gives you a real report to look at — small enough commitment to evaluate whether Radar Suite is worth a bigger run.
 
 The plugin manifest at `.claude-plugin/plugin.json` is the single source of truth for which skills ship; `.claude-plugin/verify-manifest.sh` detects drift between manifest and disk. If you cloned this repo and ran `./install.sh` between 2026-03-24 and 2026-04-10, your install was silently incomplete — re-run `install.sh` or switch to the plugin path.
 

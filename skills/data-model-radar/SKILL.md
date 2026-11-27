@@ -1,6 +1,6 @@
 ---
 name: data-model-radar
-description: 'Audits SwiftData/Core Data model layer for field completeness, serialization gaps, relationship integrity, semantic ambiguity, dead fields, and migration safety. Finds model-layer bugs that manifest as workflow bugs. Triggers: "audit models", "model radar", "/data-model-radar".'
+description: 'RETIRED, not maintained (prefer bug-prospector, whose Lens 4 now carries the field-coverage check, or the Axiom swiftdata-auditor). Audits SwiftData/Core Data model layer for field completeness, serialization gaps, relationship integrity, semantic ambiguity, dead fields, and migration safety. Finds model-layer bugs that manifest as workflow bugs. Triggers: "audit models", "model radar", "/data-model-radar".'
 version: 2.3.0  # Domain 3a/3b cross-context mutation and stale object checks
 author: Terry Nyberg
 license: Apache-2.0

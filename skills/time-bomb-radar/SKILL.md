@@ -13,6 +13,12 @@ metadata:
 
 # Time Bomb Radar
 
+> **Companion status (November 2026).** capstone-radar, data-model-radar, roundtrip-radar,
+> ui-path-radar and the radar-suite router are retired. This skill is maintained and runs on its
+> own. Steps that read another radar skill's handoff file still read it when it exists and skip
+> it when it does not. This skill still writes the `for_capstone_radar` section of its handoff,
+> but nothing maintained reads it, so act on findings directly or log them in your own tracker.
+
 > Finds code that works today but crashes after the data gets old enough.
 
 Time bombs are deferred operations that pass every test, every code review, every pattern matcher, then crash your app weeks or months after release. The trigger is **data age + environment state**, not code paths. They produce 1-star reviews from your most loyal users -- the ones who kept the app long enough for the timer to fire.

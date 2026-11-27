@@ -1,7 +1,7 @@
 {
   "name": "radar-suite",
-  "version": "2.1.2",
-  "description": "Six-skill audit suite for iOS/Swift codebases: data models, UI paths, data round-trips, time bombs, visual quality, and capstone grading. As of v2.0 every finding is classified on a 3-axis framework (real bug / scatter / dead code) with mandatory coaching citations to patterns in the audited codebase.",
+  "version": "2.2.0",
+  "description": "Two maintained audits for iOS/Swift codebases: time-bomb-radar (code that breaks on aged data) and ui-enhancer-radar (SwiftUI visual and interaction audit). The other radar skills, including capstone-radar's A-F grading, were retired in November 2026 and still install but are not maintained.",
   "author": {
     "name": "Terry Nyberg"
   },

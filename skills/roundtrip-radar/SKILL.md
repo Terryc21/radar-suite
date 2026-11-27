@@ -1,6 +1,6 @@
 ---
 name: roundtrip-radar
-description: 'Per-journey code audit tracing data through complete user flows for bugs, data safety, performance, and round-trip completeness. Discovers workflows, audits each end-to-end, rolls up cross-cutting issues, and supports natural-language flow tracing. Triggers: "roundtrip audit", "trace user journey", "/roundtrip-radar".'
+description: 'RETIRED, not maintained (prefer bug-prospector, whose Lens 4 now carries the CloudKit sharing guide). Per-journey code audit tracing data through complete user flows for bugs, data safety, performance, and round-trip completeness. Discovers workflows, audits each end-to-end, rolls up cross-cutting issues, and supports natural-language flow tracing. Triggers: "roundtrip audit", "trace user journey", "/roundtrip-radar".'
 version: 2.1.0  # axis classification protocol + named bug-class guides (Collection Narrowing, Bridge Parity)
 author: Terry Nyberg
 license: Apache-2.0

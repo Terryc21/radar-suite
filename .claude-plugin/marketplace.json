@@ -1,16 +1,16 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "radar-suite",
-  "description": "Six-skill audit suite for iOS/Swift codebases with 3-axis classification framework",
+  "description": "Two maintained audits for iOS/Swift codebases: time-bomb-radar (code that breaks on aged data) and ui-enhancer-radar (SwiftUI visual and interaction audit). The other radar skills, including capstone-radar's A-F grading, were retired in November 2026 and still install but are not maintained.",
   "owner": {
     "name": "Terry Nyberg"
   },
   "plugins": [
     {
       "name": "radar-suite",
-      "version": "2.1.2",
+      "version": "2.2.0",
       "source": "./",
-      "description": "Six-skill audit suite for iOS/Swift codebases. Every finding is classified on a 3-axis framework (real bug / scatter / dead code) with mandatory coaching citations to patterns in the audited codebase.",
+      "description": "Two maintained audits for iOS/Swift codebases: time-bomb-radar (code that breaks on aged data) and ui-enhancer-radar (SwiftUI visual and interaction audit). The other radar skills, including capstone-radar's A-F grading, were retired in November 2026 and still install but are not maintained.",
       "author": {
         "name": "Terry Nyberg"
       },

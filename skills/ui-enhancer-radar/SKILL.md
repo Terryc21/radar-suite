@@ -13,6 +13,12 @@ metadata:
 
 # UI Enhancer Radar
 
+> **Companion status (November 2026).** capstone-radar, data-model-radar, roundtrip-radar,
+> ui-path-radar and the radar-suite router are retired. This skill is maintained and runs on its
+> own. Steps that read another radar skill's handoff file still read it when it exists and skip
+> it when it does not. This skill still writes the `for_capstone_radar` section of its handoff,
+> but nothing maintained reads it, so act on findings directly or log them in your own tracker.
+
 > **Quick Ref:** Screenshot + code analysis of any iOS/SwiftUI view. Design intent interview (sacred elements, aggressiveness), 14-domain analysis with layout reorganization, Color Audit (adaptive Color Profile), iPad Sheet Sizing caller-side audit, Button Hit Region three-factor audit, and Silent Picker menu-presentation audit, element compaction (compact vs remove vs keep), cross-view consistency checks, design-aware refinement with push-back and App Store guardrails, incremental apply with revert safety (git or file backup), visual verification guidance, and files-changed summary.
 
 <ui-enhancer-radar>

@@ -6,6 +6,34 @@ Format: [skill-name vX.Y.Z] for legacy per-skill entries, [plugin vX.Y.Z] for un
 
 ---
 
+## 2026-11-26 [plugin v2.2.0] Narrowed to two maintained skills
+
+### What changed
+
+- **Maintained:** `time-bomb-radar` and `ui-enhancer-radar`. Each gained a short "Companion
+  status" note: handoff files from the retired skills are read when present and skipped when
+  absent, and nothing maintained reads the `for_capstone_radar` section any more.
+- **Retired, not maintained:** `capstone-radar`, `data-model-radar`, `roundtrip-radar`,
+  `ui-path-radar` and the `radar-suite` router. Each description now starts with "RETIRED, not
+  maintained" and names what to use instead, so a model choosing between installed skills
+  prefers a maintained one. Installed copies keep working; nothing was removed.
+- **capstone-radar's A-F grades are retired with no replacement.** A scan that collects no
+  evidence reads as "0 findings" and grades A. On the codebase this suite was built for,
+  capstone graded A / 93 / SHIP in June 2026 while CloudKit sharing bugs were shipping past it,
+  and a later bug-prospector pass found restore, backup and billing bugs in areas it had graded A.
+- **Moved to [bug-prospector](https://github.com/Terryc21/bug-prospector) v1.5.0 (Lens 4):**
+  data-model-radar's field-coverage check (every field against every backup, export, import and
+  sync path) and roundtrip-radar's CloudKit Sharing Contract Detection Guide.
+- **Fixed before retirement:** capstone-radar's Security Basics scan used
+  `http://(?!localhost|127\.0\.0\.1)`. The Grep tool's default engine does not support
+  look-around, so the pattern matched nothing and cleartext endpoints were never counted. It is
+  now a plain `http://` pattern whose hits are read and classified.
+- **New check:** `.claude-plugin/verify-scan-patterns.py` fails on any look-around in a
+  `Grep pattern="..."`, on a pattern that does not compile, and on a skill description cut short
+  by an unescaped apostrophe.
+
+---
+
 ## 2026-06-27 — [ui-enhancer-radar v3.6.0] Domain 9 externalized (inline-domain migration proof-of-pattern)
 
 ### What shipped

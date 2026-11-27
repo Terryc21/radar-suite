@@ -20,6 +20,9 @@ What it checks, for every `Grep pattern="..."` in skills/**/*.md and radar-suite
   2. The pattern compiles as a regular expression (a typo guard; Python's `re` is not
      the Grep tool's engine, so this does NOT prove the Grep engine accepts it).
 
+And for every skill: its single-quoted `description:` has no lone apostrophe, which would
+end the YAML string early and leave the skill with no description (hit 11/26/2026).
+
 Run:  python3 .claude-plugin/verify-scan-patterns.py     (exit 0 = pass)
 """
 import re
@@ -52,11 +55,21 @@ for path, lineno, pat in patterns:
     except re.error as e:
         failures.append(f"does not compile: {path}:{lineno} {pat} ({e})")
 
+# A single-quoted YAML description ends at the first lone apostrophe ("skill's"). The skill
+# then loads with no description and nothing reports it. YAML escapes a quote as ''.
+for f in sorted((REPO_ROOT / "skills").glob("*/SKILL.md")):
+    for lineno, line in enumerate(f.read_text().splitlines(), 1):
+        m = re.match(r"description: '(.*)'\s*$", line)
+        if m and re.search(r"(?<!')'(?!')", m.group(1)):
+            failures.append(f"unescaped apostrophe ends the description early: {f.relative_to(REPO_ROOT)}:{lineno}")
+        if line.startswith("description:"):
+            break
+
 if failures:
-    print(f"FAIL: {len(failures)} problem(s) in {len(patterns)} Grep patterns")
+    print(f"FAIL: {len(failures)} problem(s) in {len(patterns)} Grep patterns and skill descriptions")
     for f in failures:
         print(f"  - {f}")
     print("Fix: write a plain pattern that over-matches, then READ each hit and classify it.")
     sys.exit(1)
 
-print(f"OK: {len(patterns)} Grep patterns, none with look-around, all compile")
+print(f"OK: {len(patterns)} Grep patterns, none with look-around, all compile; every skill description parses")
