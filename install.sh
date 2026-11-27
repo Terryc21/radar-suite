@@ -9,8 +9,8 @@
 #     /plugin marketplace add Terryc21/radar-suite
 #     /plugin install radar-suite@radar-suite
 #
-# The plugin manifest at .claude-plugin/plugin.json is the source of truth
-# for what ships. Run .claude-plugin/verify-manifest.sh to detect drift.
+# Skills ship by folder (skills/<name>/SKILL.md). Run
+# .claude-plugin/verify-manifest.sh to check that the SKILLS array below matches them.
 
 set -e
 
@@ -63,9 +63,9 @@ SKILLS=(
 # with the skills/ directory. If the verify script exists, run it.
 if [ -x "$SCRIPT_DIR/.claude-plugin/verify-manifest.sh" ]; then
     if ! "$SCRIPT_DIR/.claude-plugin/verify-manifest.sh" > /dev/null 2>&1; then
-        echo "WARNING: plugin.json manifest does not match disk. Run:"
+        echo "WARNING: this installer's skill list, or the plugin manifest, does not match the skill folders."
+        echo "Some skills may not install. To see what differs, run:"
         echo "  $SCRIPT_DIR/.claude-plugin/verify-manifest.sh"
-        echo "to see the drift. install.sh SKILLS array may also be out of sync."
         echo ""
     fi
 fi

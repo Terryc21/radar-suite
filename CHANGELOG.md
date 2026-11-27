@@ -6,6 +6,17 @@ Format: [skill-name vX.Y.Z] for legacy per-skill entries, [plugin vX.Y.Z] for un
 
 ---
 
+## 2026-11-26 Repo tooling: verify-manifest.sh checks what can still drift (no plugin version change)
+
+- `.claude-plugin/verify-manifest.sh` had failed on every run since 56e5aa7 (05/17/2026),
+  because it compared disk against the `plugin.json` `skills` array that commit removed.
+  `install.sh` calls it, so every clone install printed a false drift warning.
+- It now checks `install.sh`'s `SKILLS=()` array against the skill folders (the list behind
+  the 03/24-04/10 silent install bug), each skill's frontmatter `name:` against its folder,
+  that `plugin.json` has no `skills` field, and that `plugin.json` and `marketplace.json`
+  carry the same version. Each check was confirmed to fail when broken on purpose.
+- `install.sh`'s warning and the README's install note now describe the new check.
+
 ## 2026-11-26 [plugin v2.2.0] Narrowed to two maintained skills
 
 ### What changed

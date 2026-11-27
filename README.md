@@ -84,7 +84,7 @@ After installing, try:
 
 This runs one skill; when it asks what to audit, name a single view to keep the first run short. It gives you a real report to look at — small enough commitment to evaluate whether Radar Suite is worth a bigger run.
 
-The plugin manifest at `.claude-plugin/plugin.json` is the single source of truth for which skills ship; `.claude-plugin/verify-manifest.sh` detects drift between manifest and disk. If you cloned this repo and ran `./install.sh` between 2026-03-24 and 2026-04-10, your install was silently incomplete — re-run `install.sh` or switch to the plugin path.
+Skills ship by folder: each `skills/<name>/SKILL.md` is one skill, and no list in `plugin.json` names them. `.claude-plugin/verify-manifest.sh` checks that `install.sh`'s skill list and each skill's `name:` match those folders, and that the two manifests carry the same version. If you cloned this repo and ran `./install.sh` between 2026-03-24 and 2026-04-10, your install was silently incomplete — re-run `install.sh` or switch to the plugin path.
 
 ## Cost-aware run strategy
 
