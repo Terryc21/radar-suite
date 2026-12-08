@@ -48,13 +48,8 @@ echo ""
 mkdir -p "$SKILLS_DIR"
 
 SKILLS=(
-    "data-model-radar"
-    "ui-path-radar"
-    "roundtrip-radar"
     "time-bomb-radar"
     "ui-enhancer-radar"
-    "capstone-radar"
-    "radar-suite"
     "radar-suite-axis-classification"
 )
 

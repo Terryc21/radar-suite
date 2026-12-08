@@ -1,6 +1,6 @@
 ---
 name: ui-enhancer-radar
-description: 'Systematic iOS/SwiftUI UI audit with design intent interview, 14-domain analysis (including Color Audit with adaptive Color Profile, iPad Sheet Sizing caller-side audit, Button Hit Region three-factor interaction audit, and Silent Picker menu-presentation audit), element compaction, cross-view consistency checks, layout reorganization, design-aware push-back, App Store guardrails, and incremental apply with revert safety. Run /ui-enhancer-radar help for all commands. Triggers: "enhance this UI", "ui enhancer radar", "improve this view", "screen review", "ux audit", "ipad sheet truncation", "button not tappable on iPad", "picker does nothing".'
+description: 'FROZEN: moved to the standalone ui-enhancer plugin (github.com/Terryc21/ui-enhancer, command /ui-enhancer); install that instead. Systematic iOS/SwiftUI UI audit with design intent interview, 14-domain analysis (including Color Audit with adaptive Color Profile, iPad Sheet Sizing caller-side audit, Button Hit Region three-factor interaction audit, and Silent Picker menu-presentation audit), element compaction, cross-view consistency checks, layout reorganization, design-aware push-back, App Store guardrails, and incremental apply with revert safety. Run /ui-enhancer-radar help for all commands. Triggers: "enhance this UI", "ui enhancer radar", "improve this view", "screen review", "ux audit", "ipad sheet truncation", "button not tappable on iPad", "picker does nothing".'
 version: 3.6.0  # Domain 9 externalized to reference/ (proof-of-pattern for inline-domain migration) + Color Audit (11) + iPad sheet sizing (12) + button hit region (13) + silent picker (14) + visual inspection gate + App Store guardrails + view profile + refinement loop + cross-view consistency
 author: Terry Nyberg
 license: Apache-2.0
@@ -12,6 +12,10 @@ metadata:
 ---
 
 # UI Enhancer Radar
+
+> **Moved, December 2026.** This copy is frozen and gets no fixes. The skill is now maintained as
+> `ui-enhancer` at https://github.com/Terryc21/ui-enhancer (command `/ui-enhancer`). It reads the same
+> project files, so switching loses nothing.
 
 > **Companion status (November 2026).** capstone-radar, data-model-radar, roundtrip-radar,
 > ui-path-radar and the radar-suite router are retired. This skill is maintained and runs on its

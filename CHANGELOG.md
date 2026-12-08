@@ -6,6 +6,19 @@ Format: [skill-name vX.Y.Z] for legacy per-skill entries, [plugin vX.Y.Z] for un
 
 ---
 
+## 12/07/2026 [plugin v2.3.0] Retired; the two maintained skills moved to their own repos
+
+- **Moved:** `time-bomb-radar` is now [time-bomb](https://github.com/Terryc21/time-bomb) (command
+  `/time-bomb`, v3.0.0) and `ui-enhancer-radar` is now
+  [ui-enhancer](https://github.com/Terryc21/ui-enhancer) (command `/ui-enhancer`, v4.0.0). Each
+  repo carries the skill's git history. They read and write the same project files, so earlier
+  ledgers, handoffs and profiles carry over.
+- **Removed from `main`:** `capstone-radar`, `data-model-radar`, `roundtrip-radar`,
+  `ui-path-radar` and the `radar-suite` router. They remain in git history and in the v2.1.x tags.
+- **Frozen:** the copies of `time-bomb-radar` and `ui-enhancer-radar` here stay so existing
+  installs keep working, with a note pointing to the new repos. They get no fixes.
+- The repository is archived (read-only) after this release.
+
 ## 2026-11-26 Repo tooling: verify-manifest.sh checks what can still drift (no plugin version change)
 
 - `.claude-plugin/verify-manifest.sh` had failed on every run since 56e5aa7 (05/17/2026),

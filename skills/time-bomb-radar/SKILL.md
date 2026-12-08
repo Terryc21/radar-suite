@@ -1,6 +1,6 @@
 ---
 name: time-bomb-radar
-description: 'Finds deferred operations that crash on aged data -- code that passes every test but breaks weeks or months after release. Covers cascade deletes, cache expiry, trial paths, background accumulation, date-threshold transitions, and scheduled side effects. Triggers: "time bomb", "time-bomb", "/time-bomb-radar", "aged data", "deferred deletion".'
+description: 'FROZEN: moved to the standalone time-bomb plugin (github.com/Terryc21/time-bomb, command /time-bomb); install that instead. Finds deferred operations that crash on aged data -- code that passes every test but breaks weeks or months after release. Covers cascade deletes, cache expiry, trial paths, background accumulation, date-threshold transitions, and scheduled side effects. Triggers: "time bomb", "time-bomb", "/time-bomb-radar", "aged data", "deferred deletion".'
 version: 2.2.0  # +Pattern 7 cascade delete with live child references (was 2.1.0)
 author: Terry Nyberg
 license: Apache-2.0
@@ -12,6 +12,10 @@ metadata:
 ---
 
 # Time Bomb Radar
+
+> **Moved, December 2026.** This copy is frozen and gets no fixes. The skill is now maintained as
+> `time-bomb` at https://github.com/Terryc21/time-bomb (command `/time-bomb`). It reads the same
+> project files, so switching loses nothing.
 
 > **Companion status (November 2026).** capstone-radar, data-model-radar, roundtrip-radar,
 > ui-path-radar and the radar-suite router are retired. This skill is maintained and runs on its

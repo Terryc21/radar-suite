@@ -1,16 +1,16 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "radar-suite",
-  "description": "Two maintained audits for iOS/Swift codebases: time-bomb-radar (code that breaks on aged data) and ui-enhancer-radar (SwiftUI visual and interaction audit). The other radar skills, including capstone-radar's A-F grading, were retired in November 2026 and still install but are not maintained.",
+  "description": "Retired and archived (December 2026). The two maintained skills moved to their own plugins: time-bomb (github.com/Terryc21/time-bomb) and ui-enhancer (github.com/Terryc21/ui-enhancer). This plugin keeps frozen copies of time-bomb-radar and ui-enhancer-radar so existing installs still work.",
   "owner": {
     "name": "Terry Nyberg"
   },
   "plugins": [
     {
       "name": "radar-suite",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "source": "./",
-      "description": "Two maintained audits for iOS/Swift codebases: time-bomb-radar (code that breaks on aged data) and ui-enhancer-radar (SwiftUI visual and interaction audit). The other radar skills, including capstone-radar's A-F grading, were retired in November 2026 and still install but are not maintained.",
+      "description": "Retired and archived (December 2026). The two maintained skills moved to their own plugins: time-bomb (github.com/Terryc21/time-bomb) and ui-enhancer (github.com/Terryc21/ui-enhancer). This plugin keeps frozen copies of time-bomb-radar and ui-enhancer-radar so existing installs still work.",
       "author": {
         "name": "Terry Nyberg"
       },
